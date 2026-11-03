@@ -288,7 +288,7 @@ return [
             'back' => 'رجوع',
             'krayin' => 'Krayin',
             'krayin-info' => 'مشروع مجتمعي من قبل',
-            'krayin-logo' => 'شعار Krayin',
+            'krayin-logo' => 'TurtleTech Logo',
             'continue' => 'متابعة',
             'installation-description' => 'عادة ما تتضمن عملية تثبيت Krayin عدة خطوات. إليك نظرة عامة عامة على عملية التثبيت krayin',
             'installation-info' => 'نحن سعداء برؤيتك هنا!',

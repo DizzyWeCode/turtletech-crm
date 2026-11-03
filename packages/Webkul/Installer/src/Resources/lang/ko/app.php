@@ -288,7 +288,7 @@ return [
             'back' => '뒤로',
             'krayin' => 'Krayin',
             'krayin-info' => 'Webkul의 커뮤니티 프로젝트',
-            'krayin-logo' => 'Krayin 로고',
+            'krayin-logo' => 'TurtleTech Logo',
             'continue' => '계속',
             'installation-description' => 'Krayin 설치는 일반적으로 여러 단계로 진행됩니다. 다음은 Krayin 설치 과정에 대한 일반적인 개요입니다',
             'installation-info' => '만나서 반갑습니다!',

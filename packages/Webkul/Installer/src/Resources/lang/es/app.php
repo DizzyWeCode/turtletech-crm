@@ -288,7 +288,7 @@ return [
             'back' => 'Atrás',
             'krayin' => 'Krayin',
             'krayin-info' => 'un Proyecto Comunitario de',
-            'krayin-logo' => 'Logotipo de Krayin',
+            'krayin-logo' => 'TurtleTech Logo',
             'continue' => 'Continuar',
             'installation-description' => 'La instalación de Krayin generalmente implica varios pasos. Aquí hay un esquema general del proceso de instalación de Krayin.',
             'installation-info' => '¡Estamos encantados de verte aquí!',

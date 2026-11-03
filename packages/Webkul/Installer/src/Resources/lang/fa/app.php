@@ -288,7 +288,7 @@ return [
             'back' => 'بازگشت',
             'krayin' => 'کرایین',
             'krayin-info' => 'یک پروژه اجتماعی توسط',
-            'krayin-logo' => 'لوگوی کرایین',
+            'krayin-logo' => 'TurtleTech Logo',
             'continue' => 'ادامه',
             'installation-description' => 'نصب کرایین معمولاً شامل چندین مرحله است. در اینجا یک طرح کلی از فرآیند نصب کرایین آمده است',
             'installation-info' => 'خوشحالیم که شما را اینجا می‌بینیم!',

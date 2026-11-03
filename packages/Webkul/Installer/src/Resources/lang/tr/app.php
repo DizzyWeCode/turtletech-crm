@@ -288,7 +288,7 @@ return [
             'back' => 'Geri',
             'krayin' => 'Krayin',
             'krayin-info' => 'Webkul tarafından geliştirilen bir Topluluk Projesi',
-            'krayin-logo' => 'Krayin Logosu',
+            'krayin-logo' => 'TurtleTech Logo',
             'continue' => 'Devam Et',
             'installation-description' => 'Krayin kurulumu genellikle birkaç adım içerir. İşte Krayin\'nun kurulum sürecine genel bir bakış',
             'installation-info' => 'Sizi burada görmekten mutluluk duyuyoruz!',

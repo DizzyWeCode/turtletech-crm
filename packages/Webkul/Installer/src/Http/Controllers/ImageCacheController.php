@@ -3,25 +3,16 @@
 namespace Webkul\Installer\Http\Controllers;
 
 use Illuminate\Http\Response as IlluminateResponse;
-use Illuminate\Support\Facades\Cache;
-use Intervention\Image\Image;
-use Webkul\User\Repositories\UserRepository;
 
 class ImageCacheController
 {
     /**
-     * Cache template
-     *
-     * @var string
+     * Local brand image served under the legacy `/cache/{filename}` route.
+     * Kept so cached references to the route still resolve; the response is
+     * always served from this file and is never fetched from an upstream
+     * server.
      */
-    protected $template;
-
-    /**
-     * Logo
-     *
-     * @var string
-     */
-    const KRAYIN_LOGO = 'https://updates.krayincrm.com/krayin.png';
+    protected string $assetPath = __DIR__.'/../../Resources/assets/images/favicon.ico';
 
     /**
      * Get HTTP response of template applied image file
@@ -31,47 +22,13 @@ class ImageCacheController
      */
     public function getImage($filename)
     {
-        try {
-            $content = Cache::remember('krayin-logo', 10080, function () {
-                return $this->getImageFromUrl(self::KRAYIN_LOGO);
-            });
-        } catch (\Exception $e) {
-            $content = '';
+        $content = (string) @file_get_contents($this->assetPath);
+
+        if ($content === '') {
+            return new IlluminateResponse('', 404, []);
         }
 
         return $this->buildResponse($content);
-    }
-
-    /**
-     * Init from given URL
-     *
-     * @param  string  $url
-     * @return Image
-     */
-    public function getImageFromUrl($url)
-    {
-        $domain = config('app.url');
-
-        $options = [
-            'http' => [
-                'method' => 'GET',
-                'protocol_version' => 1.1, // force use HTTP 1.1 for service mesh environment with envoy
-                'header' => "Accept-language: en\r\n".
-                "Domain: $domain\r\n".
-                $this->getAdminHeaders().
-                "User-Agent: Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.71 Safari/537.36\r\n",
-            ],
-        ];
-
-        $context = stream_context_create($options);
-
-        if ($data = @file_get_contents($url, false, $context)) {
-            return $data;
-        }
-
-        throw new \Exception(
-            'Unable to init from given url ('.$url.').'
-        );
     }
 
     /**
@@ -107,21 +64,5 @@ class ImageCacheController
             'Content-Length' => strlen($content),
             'Etag' => $eTag,
         ]);
-    }
-
-    /**
-     * Header lines naming the installer's admin, the lowest id, url encoded so that no
-     * name can break the header block.
-     */
-    protected function getAdminHeaders(): string
-    {
-        $admin = app(UserRepository::class)->orderBy('id')->first();
-
-        if (! $admin) {
-            return '';
-        }
-
-        return 'Admin-Name: '.rawurlencode((string) $admin->name)."\r\n".
-            'Admin-Email: '.rawurlencode((string) $admin->email)."\r\n";
     }
 }

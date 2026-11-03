@@ -4,6 +4,8 @@ This changelog consists of the bug & security fixes and new features being inclu
 
 ## **Unreleased**
 
+* [change] Removed the upstream update phone-home: the installer's legacy `cache/{filename}` route now serves a local brand asset instead of fetching `updates.krayincrm.com` and no longer sends administrator name or email to it, the `krayin.installed` telemetry listener no longer exists, the installer locales set every logo label to the English "TurtleTech Logo", and the footer credit default is now just "Powered by TurtleTech CRM".
+
 * [change] Hardened the CI/CD pipelines: the Pest workflow (CI) now uses `actions/checkout@v4`, cancels superseded runs via a concurrency group, verifies migrations with `migrate:fresh`, and audits composer dependencies; the Pint workflow fails on unformatted code instead of silently committing fixes; a new Build Check workflow verifies the committed `public/*/build` artifacts match `npm run build`; and the Playwright suite runs nightly, on demand, or on an `e2e` label instead of on every push.
 
 ## **v2.2.7 (16th of Oct 2026)**

@@ -288,7 +288,7 @@ return [
             'back' => 'Back',
             'krayin' => 'Krayin',
             'krayin-info' => 'a Community Project by',
-            'krayin-logo' => 'Krayin Logo',
+            'krayin-logo' => 'TurtleTech Logo',
             'continue' => 'Continue',
             'installation-description' => 'Krayin installation typically involves several steps. Here\'s a general outline of the installation process for Krayin',
             'installation-info' => 'We are happy to see you here!',

@@ -288,7 +288,7 @@ return [
             'back' => '返回',
             'krayin' => 'Krayin',
             'krayin-info' => '社区项目，由',
-            'krayin-logo' => 'Krayin 标志',
+            'krayin-logo' => 'TurtleTech Logo',
             'continue' => '继续',
             'installation-description' => 'Krayin 的安装通常包含若干步骤。以下是 Krayin 安装流程的总体概览',
             'installation-info' => '很高兴在这里见到您！',
