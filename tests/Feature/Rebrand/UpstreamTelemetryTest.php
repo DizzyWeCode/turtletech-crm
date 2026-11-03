@@ -24,3 +24,23 @@ it('does not leave upstream links in the powered-by default', function () {
         ->and(str_contains($coreConfig, 'webkul.com'))->toBeFalse()
         ->and(str_contains($coreConfig, 'TurtleTech CRM'))->toBeTrue();
 });
+
+it('points the admin help menu at the TurtleTech repository', function () {
+    $support = (string) file_get_contents(__DIR__.'/../../../packages/Webkul/Admin/src/Config/support.php');
+
+    expect(str_contains($support, 'krayincrm.com'))->toBeFalse()
+        ->and(str_contains($support, 'webkul.com'))->toBeFalse()
+        ->and(str_contains($support, 'github.com/DizzyWeCode/turtletech-crm'))->toBeTrue();
+});
+
+it('does not leave upstream links in the installer or console output', function () {
+    foreach ([
+        'packages/Webkul/Installer/src/Resources/views/installer/index.blade.php',
+        'packages/Webkul/Installer/src/Events/ComposerEvents.php',
+    ] as $relative) {
+        $content = (string) file_get_contents(__DIR__.'/../../../'.$relative);
+
+        expect(str_contains($content, 'krayincrm.com'))->toBeFalse()
+            ->and(str_contains($content, 'webkul.com'))->toBeFalse();
+    }
+});

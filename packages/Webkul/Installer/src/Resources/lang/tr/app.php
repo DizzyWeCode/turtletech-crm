@@ -296,6 +296,7 @@ return [
             'installation-wizard' => 'Kurulum Sihirbazı dili',
             'title' => 'Krayin Kurulum Sihirbazı',
             'webkul' => 'Webkul',
+            'turtletech-credit' => 'Powered by TurtleTech CRM, built on the open-source Krayin CRM by Webkul.',
         ],
     ],
 ];

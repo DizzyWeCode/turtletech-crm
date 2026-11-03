@@ -296,6 +296,7 @@ return [
             'installation-wizard' => 'زبان جادوگر نصب',
             'title' => 'نصب‌کننده کرایین',
             'webkul' => 'وبکول',
+            'turtletech-credit' => 'Powered by TurtleTech CRM, built on the open-source Krayin CRM by Webkul.',
         ],
     ],
 ];

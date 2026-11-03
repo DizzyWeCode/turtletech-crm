@@ -296,6 +296,7 @@ return [
             'installation-wizard' => '安装向导语言',
             'title' => 'Krayin 安装程序',
             'webkul' => 'Webkul',
+            'turtletech-credit' => 'Powered by TurtleTech CRM, built on the open-source Krayin CRM by Webkul.',
         ],
     ],
 ];

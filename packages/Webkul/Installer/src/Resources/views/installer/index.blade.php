@@ -251,23 +251,7 @@
                         </div>
 
                         <p class="mb-6 w-full place-self-end text-left">
-                            <a
-                                class="bg-white text-brandColor underline"
-                                href="https://krayincrm.com/"
-                                target="_blank"
-                            >
-                                @lang('installer::app.installer.index.krayin')
-                            </a>
-
-                            <span>@lang('installer::app.installer.index.krayin-info')</span>
-
-                            <a
-                                class="bg-white text-brandColor underline"
-                                href="https://webkul.com/"
-                                target="_blank"
-                            >
-                                @lang('installer::app.installer.index.webkul')
-                            </a>
+                            @lang('installer::app.installer.index.turtletech-credit')
                         </p>
                     </div>
                 </div>
@@ -1019,20 +1003,6 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between px-4 py-2.5">
-                        <a
-                            href="https://forums.krayincrm.com/"
-                            class="cursor-pointer text-xs font-semibold text-brandColor"
-                        >
-                            @lang('installer::app.installer.index.installation-completed.krayin-forums')
-                        </a>
-
-                        <a
-                            href="https://krayincrm.com/extensions/"
-                            class="cursor-pointer rounded-md border border-brandColor bg-white px-3 py-1.5 font-semibold text-brandColor hover:opacity-90"
-                        >
-                            @lang('installer::app.installer.index.installation-completed.explore-krayin-extensions')
-                        </a>
                     </div>
                 </div>
             </script>
