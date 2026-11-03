@@ -2,6 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------------------
+ * TurtleTech design system - tokens (docs/DESIGN.md)
+ * ------------------------------------------------------------------------- */
+
+@layer base {
+    :root {
+        /* Color */
+        --tt-coral: #EE3E38;
+        --tt-coral-hover: #D9302B;
+        --tt-coral-tint: rgba(238, 62, 56, 0.08);
+        --tt-navy: #0B192C;
+        --tt-steel: #1E293B;
+        --tt-paper: #F8FAFC;
+        --tt-hairline-light: #E2E8F0;
+        --tt-muted-light: #475569;
+
+        /* Type */
+        --tt-font-display: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+        --tt-font-body: Inter, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+        /* Radius */
+        --tt-radius: 0.5rem;
+        --tt-radius-md: 0.75rem;
+        --tt-radius-pill: 9999px;
+    }
+
+    body {
+        font-family: var(--tt-font-body);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--tt-font-display);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+
+    h1 {
+        font-weight: 800;
+    }
+
+    ::selection {
+        background-color: rgba(238, 62, 56, 0.22);
+    }
+}
+
 /* -------------------------------- new css -------------------------------- */
 @font-face {
 	font-family: "icomoon";
@@ -57,12 +107,8 @@
 		scrollbar-color: #888 #f1f1f1;
 	}
 
-	::selection {
-		background-color: rgba(0, 68, 242, 0.2);
-	}
-
 	body {
-		@apply bg-gray-100 text-sm text-gray-800;
+		@apply bg-gray-50 text-sm text-gray-800;
 	}
 
 	button:disabled {
@@ -128,12 +174,29 @@
 		@apply outline-none;
 	}
 
+	/*
+	 * Signal Coral primary (docs/DESIGN.md): coral fill, white text,
+	 * 10px/24px padding, 8px radius, #D9302B hover.
+	 */
 	.primary-button {
-        @apply bg-brandColor border border-brandColor cursor-pointer flex focus:opacity-[0.9] font-semibold gap-x-1 hover:opacity-[0.9] items-center place-content-center px-3 py-1.5 rounded-md text-gray-50 transition-all;
+        @apply flex cursor-pointer place-content-center items-center gap-x-1 whitespace-nowrap border border-brandColor bg-brandColor px-6 py-2.5 font-semibold text-gray-50 transition-all focus:outline-none disabled:pointer-events-none disabled:opacity-50;
+		border-radius: var(--tt-radius);
+	}
+
+	.primary-button:hover,
+	.primary-button:focus {
+		background-color: var(--tt-coral-hover);
+		border-color: var(--tt-coral-hover);
 	}
 
 	.secondary-button {
-		@apply flex cursor-pointer place-content-center items-center gap-x-1 whitespace-nowrap rounded-md border-2 border-brandColor bg-white px-3 py-1.5 font-semibold text-brandColor transition-all hover: bg-[#eff6ff61] focus:bg-[#eff6ff61] dark:border-gray-400 dark:bg-gray-800 dark:text-white dark:hover:opacity-80;
+		@apply flex cursor-pointer appearance-none place-content-center items-center gap-x-1 whitespace-nowrap rounded border-2 border-brandColor bg-transparent px-6 py-2.5 font-semibold text-brandColor transition-all focus:outline-none disabled:pointer-events-none disabled:opacity-50;
+		border-radius: var(--tt-radius);
+	}
+
+	.secondary-button:hover,
+	.secondary-button:focus {
+		background-color: var(--tt-coral-tint);
 	}
 
     .transparent-button {

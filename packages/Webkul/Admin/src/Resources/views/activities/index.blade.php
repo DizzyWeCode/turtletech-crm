@@ -440,7 +440,7 @@
 
                         <div
                             class="vuecal__event-content"
-                            :style="{ backgroundColor: event._bgColor || '#0e90d9' }"
+                            :style="{ backgroundColor: event._bgColor || '#EE3E38' }"
                             draggable="false"
                             @dragstart.prevent
                             v-tooltip="{

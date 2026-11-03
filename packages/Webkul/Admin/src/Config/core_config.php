@@ -70,7 +70,7 @@ return [
                 'title' => 'admin::app.configuration.index.general.settings.footer.powered-by',
                 'type' => 'editor',
                 'depends' => 'show:1',
-                'default' => 'Powered by <span style="color: rgb(14, 144, 217);"><a href="http://www.krayincrm.com" target="_blank">Krayin</a></span>, an open-source project by <span style="color: rgb(14, 144, 217);"><a href="https://webkul.com" target="_blank">Webkul</a></span>.',
+                'default' => 'Powered by <span style="color: rgb(238, 62, 56);"><strong>TurtleTech CRM</strong></span>, built on <span style="color: rgb(238, 62, 56);"><a href="https://github.com/webkul/krayin" target="_blank">Krayin</a></span>, an open-source project by <span style="color: rgb(238, 62, 56);"><a href="https://webkul.com" target="_blank">Webkul</a></span>.',
                 'tinymce' => true,
             ],
         ],
@@ -172,7 +172,7 @@ return [
                 'name' => 'brand_color',
                 'title' => 'admin::app.configuration.index.general.settings.menu-color.brand-color',
                 'type' => 'color',
-                'default' => '#0E90D9',
+                'default' => '#EE3E38',
             ],
         ],
     ], [

@@ -64,15 +64,9 @@
     }}
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@400..800&display=swap"
         rel="stylesheet"
     />
-
-    <link
-        rel="preload"
-        as="image"
-        href="{{ url('cache/logo/bagisto.png') }}"
-    >
 
     @if ($favicon = core()->getConfigData('general.general.admin_logo.favicon_image'))
         <link
@@ -91,7 +85,7 @@
     @endif
 
     @php
-        $brandColor = core()->getConfigData('general.settings.menu_color.brand_color') ?? '#0E90D9';
+        $brandColor = core()->getConfigData('general.settings.menu_color.brand_color') ?? '#EE3E38';
     @endphp
 
     @stack('styles')
@@ -141,7 +135,7 @@
                 $showPoweredBy = (bool) core()->getConfigData('general.settings.footer.show');
             @endphp
 
-            <div class="flex min-h-[calc(100vh-62px)] max-w-full flex-1 flex-col bg-gray-100 pt-3 transition-all duration-300 dark:bg-gray-950">
+            <div class="tt-ambient flex min-h-[calc(100vh-62px)] max-w-full flex-1 flex-col bg-gray-50 pt-3 transition-all duration-300 dark:bg-gray-950">
                 <!-- Page Content Blade Component -->
                 <div class="px-4 {{ $showPoweredBy ? 'pb-[72px]' : 'pb-4' }} transition-all duration-300 lg:ltr:pl-[215px] lg:group-[.sidebar-collapsed]/container:ltr:pl-[85px] lg:rtl:pr-[215px] lg:group-[.sidebar-collapsed]/container:rtl:pr-[85px]">
                     {{ $slot }}

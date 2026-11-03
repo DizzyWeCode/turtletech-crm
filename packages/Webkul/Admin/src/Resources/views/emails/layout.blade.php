@@ -18,7 +18,7 @@
                         <img
                             src="{{ vite()->asset('images/logo.svg') }}"
                             alt="{{ config('app.name') }}"
-                            style="height: 40px; width: 110px;"
+                            style="height: 40px; width: auto;"
                         />
                     </a>
                 </div>

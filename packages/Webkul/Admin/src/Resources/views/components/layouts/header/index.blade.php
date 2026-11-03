@@ -94,8 +94,7 @@
                             src="{{ request()->cookie('dark_mode') ? vite()->asset('images/dark-logo.svg') : vite()->asset('images/logo.svg') }}"
                             id="logo-image"
                             alt="{{ config('app.name') }}"
-                            width="24"
-                            height="24"
+                            class="h-6 w-auto"
                         />
                     @endif
 

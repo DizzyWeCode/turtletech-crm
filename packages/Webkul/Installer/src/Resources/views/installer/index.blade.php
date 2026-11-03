@@ -18,12 +18,7 @@
         }}
 
         <link
-            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-        />
-
-        <link
-            href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@400..800&display=swap"
             rel="stylesheet"
         />
 
@@ -73,6 +68,7 @@
             'LYD' => 'libyan-dinar',
             'MAD' => 'moroccan-dirham',
             'MUR' => 'mauritian-rupee',
+            'MWK' => 'malawian-kwacha',
             'MXN' => 'mexican-peso',
             'MYR' => 'malaysian-ringgit',
             'NGN' => 'nigerian-naira',
@@ -129,8 +125,9 @@
                     <div class="m-auto grid h-[100vh] max-w-[362px] items-end">
                         <div class="grid gap-4">
                             <img
-                                src="{{ vite()->asset('images/krayin-logo.svg', 'installer') }}"
-                                alt="@lang('installer::app.installer.index.krayin-logo')"
+                                src="{{ vite()->asset('images/turtletech-logo.svg', 'installer') }}"
+                                alt="{{ config('app.name') }}"
+                                class="h-10 w-auto"
                             >
 
                             <div class="grid gap-1.5">
@@ -732,10 +729,10 @@
                                     <x-installer::form.control-group.control
                                         type="text"
                                         name="app_name"
-                                        ::value="envData.app_name ?? 'Krayin'"
+                                        ::value="envData.app_name ?? '{{ config('app.name') }}'"
                                         rules="required"
                                         :label="trans('installer::app.installer.index.environment-configuration.application-name')"
-                                        :placeholder="trans('installer::app.installer.index.environment-configuration.krayin')"
+                                        :placeholder="'{{ config('app.name') }}'"
                                     />
 
                                     <x-installer::form.control-group.error control-name="app_name" />
@@ -844,7 +841,7 @@
                                         <x-installer::form.control-group.control
                                             type="select"
                                             name="app_currency"
-                                            ::value="envData.app_currency ?? 'USD'"
+                                            ::value="envData.app_currency ?? 'MWK'"
                                             :aria-label="trans('installer::app.installer.index.environment-configuration.default-currency')"
                                             rules="required"
                                             :label="trans('installer::app.installer.index.environment-configuration.default-currency')"
@@ -852,7 +849,7 @@
                                             <option value="" disabled>Select Currencies</option>
 
                                             @foreach ($currencies as $value => $label)
-                                                <option value="{{ $value }}" @if($value == 'USD') selected @endif>
+                                                <option value="{{ $value }}" @if($value == env('APP_CURRENCY', 'MWK')) selected @endif>
                                                     @lang("installer::app.installer.index.environment-configuration.$label")
                                                 </option>
                                             @endforeach
@@ -1100,7 +1097,7 @@
 
                                         this.envData = { ...this.envData, ...params };
                                     } else {
-                                        setErrors({ 'db_connection': ["Krayin currently supports MySQL and MariaDB only."] });
+                                        setErrors({ 'db_connection': ["{{ config('app.name') }} currently supports MySQL and MariaDB only."] });
                                     }
                                 },
 

@@ -4,6 +4,20 @@ This changelog consists of the bug & security fixes and new features being inclu
 
 ## **v2.2.7 (16th of Oct 2026)**
 
+* [feature] Rebranded the product to TurtleTech CRM. The TurtleTech logo replaces the default logo, dark-mode logo, mobile logos, favicon and installer logo; the installer's default application name and database error copy now follow `config('app.name')`; `.env.example` ships `APP_NAME='TurtleTech CRM'`; the footer credit keeps the Krayin and Webkul attribution and adds TurtleTech, in Signal Coral. `bin/generate-brand-assets.py` regenerates every asset from `docs/turtletech-logo.png`.
+
+* [feature] Implemented the TurtleTech design system (`docs/DESIGN.md`) as design tokens in the Admin, Installer and WebForm Tailwind configs: Signal Coral `#EE3E38` replaces the old blue brand colour as the `brandColor` default, a navy/steel/paper scale and the slate light / navy dark neutrals replace the default gray palette, the `rounded` and spacing scales follow the design tokens, and Inter with Plus Jakarta Sans replaces Poppins and DM Serif Display.
+
+* [feature] Restyled the shared components to the design system: the primary button is a Signal Coral fill with an 8px radius and a darker coral hover, the secondary button is a brand outline on light and a white hairline on the midnight navy dark canvas, status chips are capsules, and new `.kicker`, `.label-capsule`, `.metric-numeral`, `.pull-quote`, `.coral-bullets` and `.design-card` primitives are available.
+
+* [feature] Added the Midnight Defense Navy dark mode: the dark canvas, cards and hairlines are the navy and steel-blue tokens, and the layout carries a fixed ambient ember glow.
+
+* [change] Recorded core edits made for the rebrand: `Admin/src/Config/core_config.php` (brand colour and footer credit defaults), the Admin layouts (font links, brand colour fallback, content background, removed the bagisto logo preload), the Admin header's logo sizing, the email layout logo width, the Admin and WebForm flash info colour, the admin web-forms and activities brand colour fallbacks, and the Installer layout (fonts, logo, application name defaults).
+
+* [feature] Added the Malawi Kwacha (`MWK`) as the default currency: `.env.example` ships `APP_CURRENCY=MWK`, the installer's web and console currency lists offer it, and both installers default to it. The web installer's currency labels gained the `malawian-kwacha` key in every locale.
+
+* [change] Removed the "Powered by Krayin, an open-source project by Webkul" line from the login, forgot-password and reset-password screens. The `LICENSE` file and the admin footer credit are unchanged, which satisfies the MIT licence.
+
 * [fixed] Fixed a web form submission creating a duplicate contact when the address differed only in case.
 
 * [fixed] Fixed an empty web form submission answering with a server error.

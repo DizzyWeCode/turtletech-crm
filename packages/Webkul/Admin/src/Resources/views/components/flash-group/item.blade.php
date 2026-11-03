@@ -128,11 +128,11 @@
                         },
 
                         info: {
-                            container: 'border-left: 8px solid #0E90D9',
+                            container: 'border-left: 8px solid #EE3E38',
 
-                            icon: 'color: #0E90D9',
+                            icon: 'color: #EE3E38',
 
-                            stroke: '#0E90D9',
+                            stroke: '#EE3E38',
                         },
                     },
 
