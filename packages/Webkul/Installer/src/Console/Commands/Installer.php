@@ -86,6 +86,7 @@ class Installer extends Command
         'LYD' => 'Libyan Dinar',
         'MAD' => 'Moroccan Dirham',
         'MUR' => 'Mauritian Rupee',
+        'MWK' => 'Malawian Kwacha',
         'MXN' => 'Mexican Peso',
         'MYR' => 'Malaysian Ringgit',
         'NGN' => 'Nigerian Naira',
@@ -142,7 +143,7 @@ class Installer extends Command
         $this->warn('Step: Seeding basic data for Krayin kickstart...');
         $this->info(app(KrayinDatabaseSeeder::class)->run([
             'locale' => $applicationDetails['locale'] ?? 'en',
-            'currency' => $applicationDetails['currency'] ?? 'USD',
+            'currency' => $applicationDetails['currency'] ?? 'MWK',
         ]));
 
         $this->warn('Step: Publishing assets and configurations...');

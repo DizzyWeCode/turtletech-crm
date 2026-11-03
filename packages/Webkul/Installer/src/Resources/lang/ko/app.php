@@ -184,6 +184,7 @@ return [
                 'lebanese-pound' => '레바논 파운드 (LBP)',
                 'libyan-dinar' => '리비아 디나르 (LYD)',
                 'malaysian-ringgit' => '말레이시아 링깃 (MYR)',
+                'malawian-kwacha' => '말라위 콰차 (MWK)',
                 'mauritian-rupee' => '모리셔스 루피 (MUR)',
                 'mexican-peso' => '멕시코 페소 (MXN)',
                 'moroccan-dirham' => '모로코 디르함 (MAD)',
