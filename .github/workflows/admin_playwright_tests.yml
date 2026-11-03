@@ -1,6 +1,13 @@
 name: Admin | Playwright Tests
 
-on: [push, pull_request]
+# Heavy shard matrix (14 runners/run): run nightly, on demand, or via an
+# "e2e" label on pull requests.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch: {}
+  pull_request:
+    types: [labeled]
 
 permissions:
   contents: read
@@ -10,6 +17,10 @@ env:
 
 jobs:
   admin_playwright_test:
+    if: >
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && github.event.label.name == 'e2e')
     runs-on: ${{ matrix.operating-systems }}
 
     strategy:

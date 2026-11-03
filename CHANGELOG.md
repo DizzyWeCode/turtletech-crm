@@ -2,6 +2,10 @@
 
 This changelog consists of the bug & security fixes and new features being included in the releases listed below.
 
+## **Unreleased**
+
+* [change] Hardened the CI/CD pipelines: the Pest workflow (CI) now uses `actions/checkout@v4`, cancels superseded runs via a concurrency group, verifies migrations with `migrate:fresh`, and audits composer dependencies; the Pint workflow fails on unformatted code instead of silently committing fixes; a new Build Check workflow verifies the committed `public/*/build` artifacts match `npm run build`; and the Playwright suite runs nightly, on demand, or on an `e2e` label instead of on every push.
+
 ## **v2.2.7 (16th of Oct 2026)**
 
 * [feature] Rebranded the product to TurtleTech CRM. The TurtleTech logo replaces the default logo, dark-mode logo, mobile logos, favicon and installer logo; the installer's default application name and database error copy now follow `config('app.name')`; `.env.example` ships `APP_NAME='TurtleTech CRM'`; the footer credit keeps the Krayin and Webkul attribution and adds TurtleTech, in Signal Coral. `bin/generate-brand-assets.py` regenerates every asset from `docs/turtletech-logo.png`.
