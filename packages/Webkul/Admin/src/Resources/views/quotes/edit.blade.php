@@ -456,7 +456,13 @@
                 <!-- Quote Product Name -->
                 <x-admin::table.td>
                     <x-admin::form.control-group class="!mb-0">
+                        <template v-if="product.id && !product.product_id">
+                            <span>@{{ product.name }}</span>
+                            <input type="hidden" :name="`${inputName}[name]`" :value="product.name">
+                        </template>
+
                         <x-admin::lookup
+                            v-else
                             ::src="src"
                             ::name="`${inputName}[product_id]`"
                             ::params="params"
@@ -467,6 +473,21 @@
                             :label="trans('admin::app.quotes.edit.product-name')"
                             ::class="errors[`${inputName}[product_id]`] ? 'border !border-red-600 hover:border-red-600' : ''"
                         />
+                        <span
+                            v-if="product.metadata?.included === true"
+                            class="mt-1 inline-block text-xs text-gray-500 dark:text-gray-300"
+                        >
+                            @lang('admin::app.quotes.edit.included')
+                        </span>
+
+                        {{-- Children of a final parent price are discounted to zero but still priced, so name the reason. --}}
+                        <span
+                            v-else-if="product.metadata?.informational === true"
+                            class="mt-1 inline-block text-xs text-gray-500 dark:text-gray-300"
+                        >
+                            @lang('admin::app.quotes.edit.informational')
+                        </span>
+
                         <x-admin::form.control-group.error name="`items.${product.id}.product_id`"/>
                         <x-admin::form.control-group.error ::name="`${inputName}[product_id]`"/>
                     </x-admin::form.control-group>
@@ -649,7 +670,7 @@
 
                 data() {
                     return {
-                        adjustmentAmount: '0.0000',
+                        adjustmentAmount: @json((string) ($quote->adjustment_amount ?? '0.0000')),
 
                         products: @json($initialQuoteItems),
 
@@ -902,6 +923,11 @@
 
                 props: ['index', 'product', 'errors'],
 
+                watch: {
+                    'product.quantity': 'refreshIncludedDiscount',
+                    'product.price': 'refreshIncludedDiscount',
+                },
+
                 data() {
                     return {
                         state: this.product['product_id'] ? 'old' : '',
@@ -950,6 +976,12 @@
                      *
                      * @return {void}
                      */
+                    refreshIncludedDiscount() {
+                        if (this.product.metadata?.included || this.product.metadata?.informational) {
+                            this.product.discount_amount = (Number(this.product.price) * Number(this.product.quantity)).toFixed(4);
+                        }
+                    },
+
                     addProduct(result) {
                         this.product.product_id = result.id;
                         this.product.name = result.name;

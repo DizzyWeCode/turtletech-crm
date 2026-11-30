@@ -1,0 +1,7 @@
+sku,name,type,category,description,unit,price,billing_interval,billing_term_months,attributes,components
+TT-CONS-001,Security Assessment Consulting,service,Consulting,On-site security assessment,hour,150,,,,
+TT-CONS-002,Managed SOC Monitoring,subscription,Services,Monthly SOC monitoring,month,2500,monthly,12,,
+TT-SSL-001,Standard SSL Certificate,good,SSL,1-year standard SSL,certificate,49,annual,12,,
+TT-SSL-002,Wildcard SSL Certificate,good,SSL,Wildcard SSL certificate,certificate,199,annual,12,,
+TT-TRAIN-001,Security Awareness Training,service,Training,Per-seat annual training,seat,25,annual,12,"{""min_seats"":10}",
+TT-BUNDLE-001,Managed Security Bundle,service,Bundles,Assessment + SOC + SSL,bundle,0,,,,"[{""component_sku"":""TT-CONS-001"",""quantity"":1},{""component_sku"":""TT-CONS-002"",""quantity"":1},{""component_sku"":""TT-SSL-001"",""quantity"":1}]"

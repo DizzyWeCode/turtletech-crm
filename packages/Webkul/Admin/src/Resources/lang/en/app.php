@@ -426,6 +426,8 @@ return [
                 'description' => 'Description',
                 'expired-at' => 'Expired At',
                 'grand-total' => 'Grand Total',
+                'included' => 'Included',
+                'informational' => 'Included in parent price',
                 'person' => 'Person',
                 'price' => 'Price',
                 'product-name' => 'Product Name',
@@ -500,6 +502,8 @@ return [
             'adjustment-amount' => 'Adjustment amount',
             'product-name' => 'Product Name',
             'action' => 'Action',
+            'included' => 'Included',
+            'informational' => 'Included in parent price',
         ],
     ],
     'contacts' => [

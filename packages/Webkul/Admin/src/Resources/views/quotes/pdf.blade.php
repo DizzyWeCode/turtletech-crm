@@ -369,19 +369,25 @@
 
                                     <td>
                                         {{ $item->name }}
+
+                                        @if (data_get($item->metadata, 'included') === true)
+                                            <div>@lang('admin::app.quotes.index.pdf.included')</div>
+                                        @elseif (data_get($item->metadata, 'informational') === true)
+                                            <div>@lang('admin::app.quotes.index.pdf.informational')</div>
+                                        @endif
                                     </td>
 
                                     <td>{!! core()->formatBasePrice($item->price, true) !!}</td>
 
                                     <td class="text-center">{{ $item->quantity }}</td>
 
-                                    <td class="text-center">{!! core()->formatBasePrice($item->total, true) !!}</td>
+                                    <td class="text-center">{!! core()->formatBasePrice($item->price * $item->quantity, true) !!}</td>
 
                                     <td class="text-center">{!! core()->formatBasePrice($item->discount_amount, true) !!}</td>
 
                                     <td class="text-center">{!! core()->formatBasePrice($item->tax_amount, true) !!}</td>
                                     
-                                    <td class="text-center">{!! core()->formatBasePrice($item->total + $item->tax_amount - $item->discount_amount, true) !!}</td>
+                                    <td class="text-center">{!! core()->formatBasePrice($item->price * $item->quantity + $item->tax_amount - $item->discount_amount, true) !!}</td>
                                 </tr>
                             @endforeach
                         </tbody>

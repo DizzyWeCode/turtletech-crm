@@ -4,15 +4,53 @@ This changelog consists of the bug & security fixes and new features being inclu
 
 ## **Unreleased**
 
+* [enhancement] Rebuilt the catalog offering create and edit pages on the admin design system: a sticky header with breadcrumbs and save/cancel actions, card-based general and parts sections, a settings accordion for categories and status, and consistent form control styling. Categories are now picked from a scrollable checkbox list instead of a multi-select, the form shows the rollup sell price — base price plus the added-on-top parts times their quantity — and recalculates it as rows or quantities change, and the part rows use the core icon-button treatment. The shared form markup, field names, old-input redisplay and part-row behaviour are unchanged, and the catalog now registers its own breadcrumb trail from the Product service provider.
+
+* [enhancement] Added a delete action to the catalog offering edit page so an offering can be removed without returning to the grid. The button sits in the page header, asks for confirmation through the shared admin confirm modal, and submits a dedicated `DELETE` form that is kept outside the update form so saving can never trigger a deletion.
+
+* [enhancement] Made the catalog part-row offering field searchable. Each row now opens a filtered dropdown listing the same offerings as the native selector, so a long catalog can be narrowed by typing instead of scrolling. The picker is a progressive enhancement: the server-rendered `select` still carries every option, its `data-price` values and the submitted value, and it remains the visible control when JavaScript is unavailable — in that case the browser's `required` constraint still applies. When enhanced, the picker takes over validation and opens the first unfilled row instead of silently blocking the save.
+
+* [enhancement] Applied the core surface tokens to the catalog index screens: the offering, category and import tables now use the same 300-weight border as the rest of the admin instead of the softer 200 weight.
+
+* [fixed] Fixed the catalog quote builder save, which failed with a foreign-key error on MySQL. Quotes require a `person_id` and `user_id`, but the builder only submitted a lead, so the insert was rejected; the catalog quote service now derives the person from the selected lead and falls back to the signed-in admin (or the lead owner) for the owner. The builder also requires a lead instead of offering a "No lead" choice that could never be saved.
+
+* [fixed] Stopped package admin views from shipping unstyled. The Admin Tailwind build only scanned the Admin package's own Blade files, so utilities used by modules such as Product, Quote and Automation were never compiled and those screens fell back to browser defaults; the content glob now covers every `packages/Webkul/*/src/Resources` view.
+
+* [fixed] Widened `quote_items.quantity` to `decimal(12,4)`. Catalog pricing accepts fractional quantities (slot-and-seat lines such as 1.5 hours), but the integer column rejected every such line in MySQL strict mode and silently rounded them in lenient deployments.
+
+* [fixed] Resolved a catalog republishing authorization bypass in the `EnsureAdministrator` API middleware. The guard compared `permission_type === 'all'` before null coalescing parsed, so every truthy permission type — custom, individual and none roles included — passed the administrator check; the comparison now happens after the coalesce and a missing role is refused.
+
+* [fixed] Closed the quote-line discount injection: caller-supplied quote metadata no longer influences accounting. The `included` and `informational` metadata keys are reserved by the catalog quote service, so a forged request carrying them is stored without them instead of discounting the line while the header stays at full price, and the quote-item saving hook now discounts wholesale only lines it can prove the service expanded (bundle markers), never raw lines that merely claim included status.
+
+* [fixed] Made the website-services mapping import atomic, category-preserving and composition-preserving. One invalid row now rolls back the whole batch instead of leaving a half-published catalog; an updated offering gains the row's category without dropping earlier shelf assignments; a row without a category or parts column no longer clears what it had; and the explicit `none` parts marker is the only way to dismantle a composition.
+
+* [change] Merged the catalog into `packages/Webkul/Product` under `Webkul\Product`, consolidating providers while preserving the core quote-item binding and catalog routes.
+
+* [change] Added base-plus-parts rollup pricing with a persistent custom-price override, included and added-on-top sub-items, row-price overrides and one-level composition; normalized legacy bundle offerings to services and removed JSON pricing-model interpretation.
+
+* [change] Rebuilt product and quote-builder forms with validated inline rows instead of JSON inputs, retained catalog snapshots on quotes, and labeled included sub-items in quote editing and PDFs.
+
 * [change] Removed the upstream update phone-home: the installer's legacy `cache/{filename}` route now serves a local brand asset instead of fetching `updates.krayincrm.com` and no longer sends administrator name or email to it, the `krayin.installed` telemetry listener no longer exists, the installer locales set every logo label to the English "TurtleTech Logo", and the footer credit default is now just "Powered by TurtleTech CRM".
 
 * [change] Rebranded the remaining upstream help links: the admin help menu's support entry and contact button now open the TurtleTech GitHub repository and the cloud-hosting, extensions, developer docs, forums and tutorial entries with no upstream target are gone; the installer completion page credits "Powered by TurtleTech CRM, built on the open-source Krayin CRM by Webkul" without links and no longer offers Krayin forums or extensions; and the post-create-project console output no longer promotes Krayin Cloud Hosting.
 
 * [change] Hardened the CI/CD pipelines: the Pest workflow (CI) now uses `actions/checkout@v4`, cancels superseded runs via a concurrency group, verifies migrations with `migrate:fresh`, and audits composer dependencies; the Pint workflow fails on unformatted code instead of silently committing fixes; a new Build Check workflow verifies the committed `public/*/build` artifacts match `npm run build`; and the Playwright suite runs nightly, on demand, or on an `e2e` label instead of on every push.
 
-* [fixed] Hardened quote persistence and workflow evaluation against legacy caller input. Quote updates that carry no `items` payload no longer rebuild the line collection, item IDs supplied by a caller must belong to the quote being updated, custom lines are accepted without a catalog product as long as they carry a name, and the lead-product prefill only runs for lines that actually reference a product. Workflow conditions now treat the legacy SQL-style `=` operator as `==` and fail closed on any unrecognised operator instead of falling through.
+* [fixed] Resolved the `Target [Webkul\ProductCatalog\Contracts\QuoteItem] is not instantiable` crash on quote pages. The catalog quote-line repository resolved its own package-local interface, which Concord never registers in the container, so instantiating repositories that type-hint it (core quote flows, the Automation quote helper) blew up while Laravel rendered their views. The repository now resolves through the core `Webkul\Quote\Contracts\QuoteItem` contract, which the ProductCatalog module service provider already re-registers against the expanded snapshot model.
 
 * [fixed] Made the admin sidebar menu builder tolerant of custom roles that grant only leaf-level permissions: structural parent items are now kept when a descendant permission is granted, and malformed nodes are skipped instead of crashing with `Undefined array key "name"`.
+
+* [fixed] Labeled informational catalog sub-items distinctly in quote editing and PDFs. A component covered by a custom parent price now reads "Included in parent price" instead of claiming to be included, and when a line is both included and informational the included label wins.
+
+* [fixed] Scoped the catalog quote builder's lead list and lead validation to the signed-in user's authorized scope, matching the leads datagrid, so an agent cannot build a quote against a lead outside their visibility.
+
+* [fixed] Validated `billing_interval` and `billing_term_months` at the catalog repository boundary so malformed subscription metadata is rejected during create, update and import instead of reaching the database.
+
+* [change] Dropped the unused `discount_percent` column from `catalog_bundles`; component discounts were always expressed through the pivot price.
+
+* [change] Centralized the legacy catalog attribute keys stripped from the write and read paths into a single `CatalogProduct::STRIPPED_ATTRIBUTE_KEYS` constant.
+
+* [fixed] Hardened quote persistence and workflow evaluation against legacy caller input. Quote updates that carry no `items` payload no longer rebuild the line collection, item IDs supplied by a caller must belong to the quote being updated, custom lines are accepted without a catalog product as long as they carry a name, and the lead-product prefill only runs for lines that actually reference a product. Workflow conditions now treat the legacy SQL-style `=` operator as `==` and fail closed on any unrecognised operator instead of falling through.
 
 ## **v2.2.7 (16th of Oct 2026)**
 

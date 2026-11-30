@@ -1,6 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    content: ["./src/Resources/**/*.blade.php", "./src/Resources/**/*.js"],
+    content: [
+        "./src/Resources/**/*.blade.php",
+        "./src/Resources/**/*.js",
+
+        // Sibling packages (Lead, Contact, Quote, Product, ...) ship Blade views
+        // that are rendered inside the Admin layout but live outside this
+        // package. Without this glob their utility classes are never compiled.
+        "../*/src/Resources/**/*.blade.php",
+    ],
 
     theme: {
         container: {
