@@ -40,9 +40,7 @@ LINKS
 echo "[skills] checking for SKILL.md outside canonical source"
 mapfile -t outside_skills < <(
     find . \
-        -path './.git' -prune -o \
-        -path './vendor' -prune -o \
-        -path './node_modules' -prune -o \
+        -type d \( -name .git -o -name vendor -o -name node_modules \) -prune -o \
         -type f -name SKILL.md -print \
     | grep -v '^./.github/skills/' || true
 )
