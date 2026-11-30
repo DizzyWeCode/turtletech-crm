@@ -5,10 +5,17 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Webkul\Attribute\Models\Attribute;
 use Webkul\Attribute\Models\AttributeValue;
+use Webkul\Automation\Models\Workflow;
 use Webkul\WebForm\Models\WebForm;
 use Webkul\WebForm\Models\WebFormAttribute;
 
 uses(DatabaseTransactions::class);
+
+beforeEach(function () {
+    // Persisted operator workflows must not affect upload validation or trigger external actions.
+    // DatabaseTransactions restores them after each test; lead events still run normally.
+    Workflow::query()->delete();
+});
 
 /**
  * The public lead-capture form accepts files from anonymous visitors.
@@ -168,7 +175,7 @@ it('still accepts an ordinary attachment', function () {
 
     $response = submitUpload($form, $upload, UploadedFile::fake()->create('quote.pdf', 64));
 
-    expect($response->status())->toBe(200);
+    $response->assertOk();
 
     expect(
         AttributeValue::query()

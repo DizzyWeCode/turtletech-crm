@@ -118,6 +118,10 @@ class QuoteRepository extends Repository
             'entity_id' => $quote->id,
         ]));
 
+        if (! array_key_exists('items', $data)) {
+            return $quote;
+        }
+
         $previousItemIds = $quote->items->pluck('id');
 
         if (isset($data['items'])) {
@@ -127,7 +131,7 @@ class QuoteRepository extends Repository
                         'quote_id' => $id,
                     ]));
 
-                    if (! empty($data['lead_id'])) {
+                    if (! empty($data['lead_id']) && ! empty($itemData['product_id'])) {
                         $this->productRepository->updateOrCreate(
                             [
                                 'lead_id' => $data['lead_id'],
@@ -142,6 +146,9 @@ class QuoteRepository extends Repository
                         );
                     }
                 } else {
+                    // Item IDs supplied by callers must belong to this quote.
+                    $quote->items()->findOrFail($itemId);
+
                     if (is_numeric($index = $previousItemIds->search($itemId))) {
                         $previousItemIds->forget($index);
                     }

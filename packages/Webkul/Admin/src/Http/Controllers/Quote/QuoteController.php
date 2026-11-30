@@ -300,7 +300,8 @@ class QuoteController extends Controller
     {
         $this->validate(request(), [
             'items' => 'required|array',
-            'items.*.product_id' => 'required|exists:products,id',
+            'items.*.product_id' => 'nullable|exists:products,id',
+            'items.*.name' => 'required_without:items.*.product_id|string',
             'items.*.quantity' => 'required|numeric|min:0',
             'items.*.price' => 'required|numeric|min:0',
             'items.*.total' => 'required|numeric|min:0',

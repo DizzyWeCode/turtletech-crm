@@ -90,6 +90,10 @@ class Validator
      */
     public function validateAttribute($condition, $attributeValue)
     {
+        // Older persisted workflows used SQL-style equality. Unknown operators fail closed.
+        $condition['operator'] = ($condition['operator'] ?? null) === '=' ? '==' : ($condition['operator'] ?? null);
+        $result = false;
+
         switch ($condition['operator']) {
             case '==': case '!=':
                 if (is_array($condition['value'])) {
@@ -152,6 +156,9 @@ class Validator
                 }
 
                 break;
+
+            default:
+                return false;
         }
 
         if (in_array($condition['operator'], ['!=', '>', '<', '!{}'])) {

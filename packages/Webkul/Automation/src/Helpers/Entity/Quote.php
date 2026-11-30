@@ -96,7 +96,7 @@ class Quote extends AbstractEntity
                     $this->quoteRepository->update([
                         'entity_type' => 'quotes',
                         $action['attribute'] => $action['value'],
-                    ], $quote->id);
+                    ], $quote->id, [$action['attribute']]);
 
                     break;
 
