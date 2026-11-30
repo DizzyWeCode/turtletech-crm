@@ -77,7 +77,30 @@ class Menu
         switch ($area) {
             case self::ADMIN:
                 $this->configMenu = $configMenu
-                    ->filter(fn ($item) => bouncer()->hasPermission($item['key']))
+                    ->filter(function ($item) {
+                        if (bouncer()->hasPermission($item['key'])) {
+                            return true;
+                        }
+
+                        // Keep structural parent menu items when a descendant
+                        // permission is granted, so custom roles with leaf-level
+                        // permissions do not break the menu tree rendering.
+                        $user = auth()->guard('user')->user();
+
+                        if (! $user || $user->role->permission_type === 'all') {
+                            return false;
+                        }
+
+                        $prefix = $item['key'].'.';
+
+                        foreach ($user->role->permissions ?? [] as $permission) {
+                            if (str_starts_with($permission, $prefix)) {
+                                return true;
+                            }
+                        }
+
+                        return false;
+                    })
                     ->toArray();
                 break;
 
@@ -157,6 +180,10 @@ class Menu
         $menuWithDotNotation = [];
 
         foreach ($this->configMenu as $item) {
+            if (! isset($item['name'], $item['route'], $item['url'])) {
+                continue;
+            }
+
             if (strpos(request()->url(), route($item['route'])) !== false) {
                 $this->currentKey = $item['key'];
             }
@@ -167,6 +194,10 @@ class Menu
         $menu = Arr::undot(Arr::dot($menuWithDotNotation));
 
         foreach ($menu as $menuItemKey => $menuItem) {
+            if (! is_array($menuItem) || ! isset($menuItem['name'], $menuItem['route'], $menuItem['url'], $menuItem['sort'], $menuItem['icon-class'])) {
+                continue;
+            }
+
             $this->addItem(new MenuItem(
                 key: $menuItemKey,
                 name: $this->getLabel($menuItemKey, $menuItem['name']),
@@ -189,6 +220,10 @@ class Menu
             ->sortBy('sort')
             ->filter(fn ($value) => is_array($value))
             ->map(function ($subMenuItem) {
+                if (! is_array($subMenuItem) || ! isset($subMenuItem['key'], $subMenuItem['name'], $subMenuItem['route'], $subMenuItem['url'], $subMenuItem['sort'], $subMenuItem['icon-class'])) {
+                    return null;
+                }
+
                 $subSubMenuItems = $this->processSubMenuItems($subMenuItem);
 
                 return new MenuItem(
@@ -201,7 +236,7 @@ class Menu
                     info: trans($subMenuItem['info'] ?? ''),
                     children: $subSubMenuItems,
                 );
-            });
+            })->filter();
     }
 
     /**

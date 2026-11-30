@@ -12,6 +12,8 @@ This changelog consists of the bug & security fixes and new features being inclu
 
 * [fixed] Hardened quote persistence and workflow evaluation against legacy caller input. Quote updates that carry no `items` payload no longer rebuild the line collection, item IDs supplied by a caller must belong to the quote being updated, custom lines are accepted without a catalog product as long as they carry a name, and the lead-product prefill only runs for lines that actually reference a product. Workflow conditions now treat the legacy SQL-style `=` operator as `==` and fail closed on any unrecognised operator instead of falling through.
 
+* [fixed] Made the admin sidebar menu builder tolerant of custom roles that grant only leaf-level permissions: structural parent items are now kept when a descendant permission is granted, and malformed nodes are skipped instead of crashing with `Undefined array key "name"`.
+
 ## **v2.2.7 (16th of Oct 2026)**
 
 * [feature] Rebranded the product to TurtleTech CRM. The TurtleTech logo replaces the default logo, dark-mode logo, mobile logos, favicon and installer logo; the installer's default application name and database error copy now follow `config('app.name')`; `.env.example` ships `APP_NAME='TurtleTech CRM'`; the footer credit keeps the Krayin and Webkul attribution and adds TurtleTech, in Signal Coral. `bin/generate-brand-assets.py` regenerates every asset from `docs/turtletech-logo.png`.
