@@ -282,32 +282,36 @@
                 <x-slot:content>
                     <!-- Categories -->
                     <div class="mb-4">
-                        <p class="{{ $labelClass }}">
+                        <label for="product-categories" class="{{ $labelClass }}">
                             @lang('catalog::app.products.fields.categories')
-                        </p>
+                        </label>
 
                         @php
                             $selectedCategories = array_map('intval', old('categories', $product ? $product->categories->pluck('id')->all() : []));
                         @endphp
 
-                        <div class="mt-1 flex max-h-48 flex-col gap-2 overflow-y-auto rounded border border-gray-300 p-2.5 dark:border-gray-800">
-                            @forelse ($categories as $category)
-                                <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-800 dark:text-gray-300">
-                                    <input
-                                        type="checkbox"
-                                        name="categories[]"
+                        @if ($categories->isEmpty())
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                                @lang('catalog::app.products.fields.categories-empty')
+                            </p>
+                        @else
+                            <select
+                                id="product-categories"
+                                name="categories[]"
+                                multiple
+                                size="5"
+                                class="{{ $inputClass }}"
+                            >
+                                @foreach ($categories as $category)
+                                    <option
                                         value="{{ $category->id }}"
-                                        @checked(in_array($category->id, $selectedCategories))
+                                        @selected(in_array($category->id, $selectedCategories))
                                     >
-
-                                    <span>{{ $category->name }}</span>
-                                </label>
-                            @empty
-                                <p class="text-sm text-gray-500 dark:text-gray-400">
-                                    @lang('catalog::app.products.fields.categories-empty')
-                                </p>
-                            @endforelse
-                        </div>
+                                        {{ $category->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        @endif
 
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                             @lang('catalog::app.products.fields.categories-help')
@@ -365,117 +369,6 @@
                 : price.toFixed(2);
         })();
 
-        // Searchable offering picker. The native select stays in the DOM and keeps
-        // submitting the value; the picker only mirrors the select's own options so
-        // it can also be used on rows cloned from the part template.
-        const setupOfferingPicker = picker => {
-            if (picker.dataset.ready) return;
-            picker.dataset.ready = 'true';
-
-            const row = picker.closest('[data-part]');
-            const select = row.querySelector('select[data-offering-native]');
-            const toggle = picker.querySelector('[data-offering-toggle]');
-            const label = picker.querySelector('[data-offering-label]');
-            const panel = picker.querySelector('[data-offering-panel]');
-            const search = picker.querySelector('[data-offering-search]');
-            const list = picker.querySelector('[data-offering-list]');
-            const empty = picker.querySelector('[data-offering-empty]');
-
-            const placeholder = select.options.length ? select.options[0].textContent.trim() : '';
-            const options = Array.from(select.options)
-                .filter(option => option.value !== '')
-                .map(option => ({ value: option.value, label: option.textContent.trim() }));
-
-            const syncLabel = () => {
-                const selected = select.selectedOptions[0];
-                const chosen = Boolean(selected && selected.value !== '');
-
-                label.textContent = chosen ? selected.textContent.trim() : placeholder;
-                label.classList.toggle('text-gray-500', !chosen);
-                label.classList.toggle('dark:text-gray-400', !chosen);
-            };
-
-            const render = query => {
-                const needle = query.trim().toLowerCase();
-                const matches = options.filter(option => option.label.toLowerCase().includes(needle));
-
-                list.replaceChildren(...matches.map(option => {
-                    const item = document.createElement('li');
-                    item.setAttribute('role', 'option');
-                    item.dataset.value = option.value;
-                    item.className = 'cursor-pointer px-3 py-1.5 text-sm text-gray-800 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800';
-
-                    if (option.value === select.value) {
-                        item.setAttribute('aria-selected', 'true');
-                        item.classList.add('bg-gray-100', 'dark:bg-gray-800');
-                    }
-
-                    item.textContent = option.label;
-
-                    return item;
-                }));
-
-                empty.classList.toggle('hidden', matches.length > 0);
-            };
-
-            const open = () => {
-                panel.classList.remove('hidden');
-                toggle.setAttribute('aria-expanded', 'true');
-                search.value = '';
-                render('');
-                search.focus();
-            };
-
-            const close = () => {
-                panel.classList.add('hidden');
-                toggle.setAttribute('aria-expanded', 'false');
-            };
-
-            const choose = value => {
-                select.value = value;
-                toggle.classList.remove('!border-red-500');
-                syncLabel();
-                close();
-                select.dispatchEvent(new Event('change', { bubbles: true }));
-                toggle.focus();
-            };
-
-            toggle.addEventListener('click', () => (panel.classList.contains('hidden') ? open() : close()));
-            toggle.addEventListener('keydown', event => {
-                if (event.key === 'ArrowDown') {
-                    event.preventDefault();
-                    open();
-                }
-            });
-            search.addEventListener('input', () => render(search.value));
-            search.addEventListener('keydown', event => {
-                if (event.key === 'Escape') {
-                    close();
-                    toggle.focus();
-                }
-
-                if (event.key === 'Enter') {
-                    event.preventDefault();
-                    const first = list.querySelector('li[data-value]');
-                    if (first) choose(first.dataset.value);
-                }
-            });
-            list.addEventListener('click', event => {
-                const item = event.target.closest('li[data-value]');
-                if (item) choose(item.dataset.value);
-            });
-
-            const labelFor = row.querySelector('label[for="' + select.id + '"]');
-            if (labelFor) labelFor.addEventListener('click', event => { event.preventDefault(); open(); });
-
-            // Enhanced mode validates through the submit guard below, so the native
-            // constraint must not fire on a select the user cannot see.
-            select.required = false;
-            picker.classList.remove('hidden');
-            select.classList.add('hidden');
-            syncLabel();
-        };
-
         const initialize = () => {
             const form = document.getElementById('catalog-product-form');
             if (!form || form.dataset.initialized) return;
@@ -517,7 +410,6 @@
                 form.querySelector('[data-custom-price]').hidden = !hasParts;
                 if (!hasParts) form.querySelector('[type="checkbox"][name="price_is_custom"]').checked = false;
                 Array.from(rows.children).forEach((row, sort) => row.querySelector('[data-sort]').value = sort);
-                rows.querySelectorAll('[data-offering-picker]').forEach(setupOfferingPicker);
                 updateSellPrice();
             };
             form.querySelector('[data-add-part]').addEventListener('click', () => {
@@ -532,25 +424,6 @@
                 if (button.hasAttribute('data-up') && row.previousElementSibling) rows.insertBefore(row, row.previousElementSibling);
                 if (button.hasAttribute('data-down') && row.nextElementSibling) rows.insertBefore(row.nextElementSibling, row);
                 refresh();
-            });
-            document.addEventListener('click', event => {
-                rows.querySelectorAll('[data-offering-picker]').forEach(picker => {
-                    if (picker.contains(event.target)) return;
-                    picker.querySelector('[data-offering-panel]').classList.add('hidden');
-                    picker.querySelector('[data-offering-toggle]').setAttribute('aria-expanded', 'false');
-                });
-            });
-            form.addEventListener('submit', event => {
-                const missing = Array.from(rows.children).find(row => {
-                    const select = row.querySelector('select[data-offering-native]');
-                    return select && !select.value;
-                });
-                const toggle = missing ? missing.querySelector('[data-offering-toggle]') : null;
-                if (!toggle) return;
-                event.preventDefault();
-                toggle.classList.add('!border-red-500');
-                toggle.scrollIntoView({ block: 'center', behavior: 'smooth' });
-                toggle.click();
             });
             const billing = () => {
                 const section = form.querySelector('[data-billing]');

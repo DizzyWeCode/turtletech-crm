@@ -25,15 +25,7 @@ return [
         'add-part' => 'Add sub-item',
         'save-btn' => 'Save offering',
         'cancel-btn' => 'Cancel',
-        'delete-btn' => 'Delete',
         'errors-title' => 'Please correct the following errors.',
-
-        'delete-confirm' => [
-            'title' => 'Delete offering',
-            'message' => 'Are you sure you want to delete ":name"? This action cannot be undone.',
-            'agree-btn' => 'Delete',
-            'disagree-btn' => 'Cancel',
-        ],
 
         'fields' => [
             'sku' => 'SKU',
@@ -64,8 +56,6 @@ return [
             'title' => 'Sub-item',
             'offering' => 'Offering',
             'offering-placeholder' => 'Select offering',
-            'offering-search' => 'Search offerings',
-            'offering-search-empty' => 'No offerings match your search.',
             'unavailable-offering' => 'Unavailable offering #:id — select another',
             'quantity' => 'Quantity',
             'row-price' => 'Row unit price (optional)',

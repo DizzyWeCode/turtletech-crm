@@ -38,14 +38,6 @@
         </div>
     </div>
 
-    @php
-        $componentProductId = $part['component_product_id'] ?? '';
-        $selectedOffering = $componentProductId ? $offerings->firstWhere('id', (int) $componentProductId) : null;
-        $offeringLabel = $selectedOffering
-            ? $selectedOffering->name.($selectedOffering->sku ? ' ('.$selectedOffering->sku.')' : '')
-            : ($componentProductId ? __('catalog::app.products.part.unavailable-offering', ['id' => $componentProductId]) : '');
-    @endphp
-
     <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
         <!-- Offering -->
         <div>
@@ -54,59 +46,9 @@
                 <span class="text-red-600">*</span>
             </label>
 
-            {{--
-                The native select stays the source of truth: it is server-rendered,
-                carries every option and submits the value. The picker below is a
-                progressive enhancement — without JavaScript the select is used
-                untouched, with it the select is hidden and driven by the picker.
-            --}}
-            <div data-offering-picker class="relative hidden">
-                <button
-                    type="button"
-                    data-offering-toggle
-                    aria-haspopup="listbox"
-                    aria-expanded="false"
-                    aria-controls="part-{{ $index }}-offering-panel"
-                    class="{{ $inputClass }} flex w-full items-center justify-between gap-2 text-left"
-                >
-                    <span
-                        data-offering-label
-                        class="truncate @if (! $offeringLabel) text-gray-500 dark:text-gray-400 @endif"
-                    >{{ $offeringLabel ?: __('catalog::app.products.part.offering-placeholder') }}</span>
-
-                    <span class="icon-down-arrow shrink-0 text-2xl text-gray-500 dark:text-gray-400"></span>
-                </button>
-
-                <div
-                    id="part-{{ $index }}-offering-panel"
-                    data-offering-panel
-                    class="absolute z-20 mt-1 hidden w-full overflow-hidden rounded border border-gray-300 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900"
-                >
-                    <div class="flex items-center gap-2 border-b border-gray-300 px-2.5 dark:border-gray-800">
-                        <span class="icon-search text-xl text-gray-500 dark:text-gray-400"></span>
-
-                        <input
-                            type="search"
-                            data-offering-search
-                            autocomplete="off"
-                            aria-label="@lang('catalog::app.products.part.offering-search')"
-                            placeholder="@lang('catalog::app.products.part.offering-search')"
-                            class="w-full border-0 bg-transparent px-0 py-2 text-sm font-normal text-gray-800 focus:ring-0 dark:bg-transparent dark:text-gray-300"
-                        >
-                    </div>
-
-                    <ul data-offering-list role="listbox" class="max-h-56 overflow-y-auto py-1"></ul>
-
-                    <p data-offering-empty class="hidden px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
-                        @lang('catalog::app.products.part.offering-search-empty')
-                    </p>
-                </div>
-            </div>
-
             <select
                 id="part-{{ $index }}-offering"
                 name="parts[{{ $index }}][component_product_id]"
-                data-offering-native
                 required
                 class="{{ $inputClass }}"
             >

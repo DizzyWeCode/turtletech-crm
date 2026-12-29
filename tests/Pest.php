@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Session\ArraySessionHandler;
 use Illuminate\Support\Facades\URL;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -10,19 +9,6 @@ use Webkul\Lead\Models\Source;
 use Webkul\Lead\Models\Type;
 use Webkul\User\Models\Role;
 use Webkul\User\Models\User;
-
-/*
-|--------------------------------------------------------------------------
-| PHP 8.6 / Laravel session handler workaround
-|--------------------------------------------------------------------------
-|
-| PHP 8.6 deprecates any class implementing `SessionHandlerInterface` that does not
-| declare `create_sid()`, which Laravel's bundled handlers do not yet implement. The
-| deprecation is emitted when the class is first compiled, and Laravel's error handler
-| promotes it to a test failure. Preloading the class once here (with error suppression
-| on) keeps the deprecation from leaking into tests; remove when Laravel supports it.
-*/
-@class_exists(ArraySessionHandler::class);
 
 /*
 |--------------------------------------------------------------------------

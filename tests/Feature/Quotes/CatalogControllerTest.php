@@ -101,7 +101,7 @@ it('roundtrips ordered nullable zero and included part fields through store edit
     expect($parent->fresh()->bundleComponents)->toBeEmpty()->and($parent->fresh()->price_is_custom)->toBeFalse();
 });
 
-it('renders the offering picker as a progressive enhancement over the named select', function () {
+it('renders a plain native offering select in the part row', function () {
     $parent = app(CatalogProductRepository::class)->create($this->payload);
 
     $response = $this->get(route('admin.catalog.products.edit', $parent->id))->assertSuccessful();
@@ -112,14 +112,12 @@ it('renders the offering picker as a progressive enhancement over the named sele
     $row = $xpath->query('//div[@data-part and @data-index="0"]')->item(0);
 
     expect($row)->not->toBeNull()
-        ->and($xpath->query('.//select[@name="parts[0][component_product_id]" and @data-offering-native and @required]', $row)->length)->toBe(1)
-        ->and($xpath->query('.//div[@data-offering-picker and contains(concat(" ", normalize-space(@class), " "), " hidden ")]', $row)->length)->toBe(1)
-        ->and($xpath->query('.//button[@data-offering-toggle and @aria-controls="part-0-offering-panel" and @aria-expanded="false"]', $row)->length)->toBe(1)
-        ->and($xpath->query('.//div[@id="part-0-offering-panel" and @data-offering-panel]', $row)->length)->toBe(1)
-        ->and(trim($xpath->evaluate('string(.//input[@data-offering-search]/@placeholder)', $row)))->toBe('Search offerings')
-        ->and($xpath->query('.//ul[@data-offering-list and @role="listbox"]', $row)->length)->toBe(1)
-        ->and(trim($xpath->evaluate('string(.//span[@data-offering-label])', $row)))->toBe("Part ({$this->offering->sku})")
-        ->and(trim($xpath->evaluate('string(.//p[@data-offering-empty])', $row)))->toBe('No offerings match your search.');
+        ->and($xpath->query('.//select[@name="parts[0][component_product_id]" and @required]', $row)->length)->toBe(1)
+        ->and($xpath->query('.//div[@data-offering-picker]', $row)->length)->toBe(0)
+        ->and($xpath->query('.//button[@data-offering-toggle]', $row)->length)->toBe(0)
+        ->and($xpath->query('.//input[@data-offering-search]', $row)->length)->toBe(0)
+        ->and(trim($xpath->evaluate('string(.//select[@name="parts[0][component_product_id]"]/option[@selected])', $row)))
+        ->toBe("Part ({$this->offering->sku})");
 });
 
 it('shows the rolled-up sell price and checked categories on the edit page', function () {
@@ -132,10 +130,11 @@ it('shows the rolled-up sell price and checked categories on the edit page', fun
     $xpath = new DOMXPath($document);
 
     expect(trim($xpath->evaluate('string(//*[@data-sell-price])')))->toBe(core()->formatBasePrice(29))
-        ->and($xpath->evaluate('string(//input[@name="categories[]" and @value="'.$category->id.'" and @checked]/@value)'))->toBe((string) $category->id);
+        ->and($xpath->query('//select[@name="categories[]"]')->length)->toBe(1)
+        ->and($xpath->evaluate('string(//select[@name="categories[]"]/option[@value="'.$category->id.'" and @selected]/@value)'))->toBe((string) $category->id);
 });
 
-it('shows delete affordance on edit page with confirm modal hooks', function () {
+it('omits any delete affordance from the edit page', function () {
     $parent = app(CatalogProductRepository::class)->create(['name' => 'Test offering']);
 
     $response = $this->get(route('admin.catalog.products.edit', $parent->id))->assertSuccessful();
@@ -143,10 +142,8 @@ it('shows delete affordance on edit page with confirm modal hooks', function () 
     $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
     $xpath = new DOMXPath($document);
 
-    expect($xpath->query('//button[@data-delete-offering]')->length)->toBe(1)
-        ->and($xpath->evaluate('string(//form[@id="catalog-product-delete-form"]/@action)'))->toBe(route('admin.catalog.products.destroy', $parent->id))
-        ->and($xpath->evaluate('string(//form[@id="catalog-product-delete-form"]/@method)'))->toBe('POST')
-        ->and($xpath->evaluate('string(//form[@id="catalog-product-delete-form"]//input[@name="_method"]/@value)'))->toBe('DELETE');
+    expect($xpath->query('//button[@data-delete-offering]')->length)->toBe(0)
+        ->and($xpath->query('//form[@id="catalog-product-delete-form"]')->length)->toBe(0);
 });
 
 it('redisplays submitted parts after a validation failure rather than stored values', function () {
